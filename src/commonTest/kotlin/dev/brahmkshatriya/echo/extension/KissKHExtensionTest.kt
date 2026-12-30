@@ -43,7 +43,7 @@ class KissKHExtensionTest {
                 http { jsonResponse("""[{"id":1,"title":"Drama"},{"id":1,"title":"Drama"}]""") }
             },
         ) {
-            val items = extension.search("Drama").items
+            val items = extension.searchResults("Drama").items
                 .filterIsInstance<StandardFeedItem.Media>()
                 .map { it.item.id }
 
