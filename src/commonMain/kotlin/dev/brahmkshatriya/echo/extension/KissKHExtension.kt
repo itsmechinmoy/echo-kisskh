@@ -578,12 +578,11 @@ private const val KISSKH_SUB_API =
     "https://script.google.com/macros/s/AKfycbyq6hTj0ZhlinYC6xbggtgo166tp6XaDKBCGtnYk8uOfYBUFwwxBui0sGXiu_zIFmA/exec?id="
 
 private val DOMAIN_ENTRIES = listOf(
-    "kisskh.do",
-    "kisskh.is",
     "kisskh.ovh",
+    "kisskh.do",
     "kisskh.co",
     "kisskh.id",
-    "kisskh.la",
+    "kisskh.is",
 )
 private val QUALITY_OPTIONS = listOf("1080", "720", "480", "360")
 private val TITLE_URI_REGEX = Regex("[^a-zA-Z0-9]")
