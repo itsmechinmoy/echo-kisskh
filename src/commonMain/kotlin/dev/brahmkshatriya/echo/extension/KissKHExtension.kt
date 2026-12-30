@@ -68,6 +68,9 @@ val kisskh = extension {
         return response.bodyAsText()
     }
 
+    suspend fun decryptSub(subUrl: String): String =
+        SubDecryptor(http, baseUrl()).decryptToString(subUrl)
+
     fun fixUrl(url: String): String? {
         val base = baseUrl()
         return when {
@@ -377,7 +380,7 @@ val kisskh = extension {
                     val subUrl = streamable.extras["subUrl"] ?: error("Subtitle URL not found")
                     val lang = streamable.extras["lang"]?.ifBlank { null }
                     if (subUrl.contains(".txt", ignoreCase = true)) {
-                        val decrypted = SubDecryptor(http, base).decryptToString(subUrl)
+                        val decrypted = decryptSub(subUrl)
                         StreamMedia.Raw(
                             stream = ByteArrayStream(decrypted.encodeToByteArray()),
                             mimeType = "application/x-subrip",
@@ -449,7 +452,7 @@ val kisskh = extension {
         load { lyrics ->
             val subUrl = lyrics.extras["subUrl"] ?: lyrics.id
             val content = if (subUrl.contains(".txt", ignoreCase = true)) {
-                SubDecryptor(http, baseUrl()).decryptToString(subUrl)
+                decryptSub(subUrl)
             } else {
                 httpGet(subUrl)
             }
